@@ -167,13 +167,12 @@ main {
     @apply bg-pink-400/40 dark:bg-container-paper/20 border-2 border-secondary/[0.59] backdrop-blur-[10px];
   }
 
-  /* Mobile: dock the bar flush to the bottom edge like a tab bar */
+  /* Mobile: a floating bar 5px from the sides and the bottom (plus the
+     safe area), rounded and bordered like on desktop */
   @media (max-width: 639px) {
     .navbar {
       width: 100%;
-      border-radius: 20px 20px 0 0;
-      border-bottom-width: 0;
-      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      padding: 4px 6px;
     }
     /* share the width evenly so all 6 buttons always fit */
     .navbar .navbar-item {
@@ -181,6 +180,58 @@ main {
       min-width: 0;
       padding-left: 2px;
       padding-right: 2px;
+    }
+  }
+
+  /* Mobile: tab-bar style buttons. They have no background; the active
+     tab is full opacity, has a bold label and a small bar above the icon. */
+  @media (max-width: 639px) {
+    .navbar {
+      @apply bg-pink-200/92 dark:bg-pink-950/92;
+    }
+    .navbar .navbar-item,
+    .navbar .navbar-item:hover,
+    .navbar .navbar-item.active,
+    .navbar .navbar-item.active:hover,
+    .navbar .navbar-item.active:active {
+      background-color: transparent;
+      border-color: transparent;
+    }
+    .navbar .navbar-item {
+      height: 56px;
+      border-radius: 0;
+      opacity: 0.55;
+      transition: opacity 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .navbar .navbar-item:active {
+      opacity: 0.8;
+    }
+    .navbar .navbar-item.active {
+      opacity: 1;
+    }
+    .navbar .navbar-item::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 24px;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--color-text-primary);
+      transform: translateX(-50%) scaleX(0);
+      transition: transform 0.2s ease;
+    }
+    .navbar .navbar-item.active::before {
+      transform: translateX(-50%) scaleX(1);
+    }
+    .navbar .navbar-item svg {
+      width: 26px;
+      height: 26px;
+    }
+    .navbar .navbar-item.active .navbar-label {
+      color: var(--color-text-primary);
+      font-weight: 700;
     }
   }
 
@@ -201,23 +252,25 @@ main {
 
   .navbar-item {
     @apply flex flex-col justify-center items-center min-w-[52px] sm:min-w-[64px] h-[60px] relative gap-0.5 px-1.5 py-1.5 rounded-[14px];
-    @apply bg-pink-400/80 dark:bg-primary/[0.16] border border-primary/[0.16] cursor-pointer;
+    @apply bg-transparent border border-transparent cursor-pointer transition-colors;
   }
 
+  /* Inactive tabs have no background; hover adds a faint one and the
+     active tab gets a soft pastel pill */
   .navbar-item:hover {
-    @apply bg-pink-400 dark:bg-primary/[0.32];
+    @apply bg-pink-200/40 dark:bg-primary/[0.2];
   }
 
   .navbar-item.active {
-    background-color: var(--color-text-primary);
+    @apply bg-pink-200/90 dark:bg-primary/60 border-primary/40;
   }
 
   .navbar-item.active:hover {
-    background-color: var(--color-text-secondary);
+    @apply bg-pink-200 dark:bg-primary/70;
   }
 
   .navbar-item.active:active {
-    background-color: var(--color-primary);
+    @apply bg-pink-300 dark:bg-primary/80;
   }
 
   .navbar-item svg {
@@ -233,17 +286,7 @@ main {
   }
 
   .navbar-item.active .navbar-label {
-    color: var(--color-bg-default);
-  }
-
-  .navbar-item.active svg path {
-    fill: var(--color-bg-default);
-    stroke: var(--color-bg-default);
-  }
-
-  /* stroke-only icons (e.g. Projects) must stay hollow when active */
-  .navbar-item.active svg path[fill="none"] {
-    fill: none;
+    font-weight: 700;
   }
 
   /* Skill */
